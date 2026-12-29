@@ -1,0 +1,11 @@
+# MCP Receipt Proxy
+
+> Put durable receipts in front of any stdio MCP server, so a lost answer never means running a tool twice.
+
+- README.md: purpose, setup and limits
+- example_server.py
+- test_tool.py
+- tool.py
+
+Limits: stdio transport only. One proxy per receipt file. A tool that changed something before its server crashed is reported as unknown, because no proxy can know.
+What it touches: Runs the MCP server command you give it and writes one SQLite file.
